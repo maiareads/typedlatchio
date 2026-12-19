@@ -46,6 +46,30 @@ void search_rotated_sorted_array() {
     (void)answer;
 }
 
+void split_balanced_strings_count() {
+    std::string s = "RLRRLLRLRL";
+    int balance = 0, pieces = 0;
+    for (char c : s) {
+        balance += (c == 'R') ? 1 : -1;
+        if (balance == 0) ++pieces;
+    }
+    (void)pieces;
+}
+
+void evaluate_continued_fraction_convergents() {
+    int coefficients[8] = {3, 7, 15, 1, 292, 1, 1, 1};
+    long long h_prev = 1, h_cur = coefficients[0];
+    long long k_prev = 0, k_cur = 1;
+    for (int i = 1; i < 8; ++i) {
+        long long h_next = coefficients[i] * h_cur + h_prev;
+        long long k_next = coefficients[i] * k_cur + k_prev;
+        h_prev = h_cur; h_cur = h_next;
+        k_prev = k_cur; k_cur = k_next;
+    }
+    double convergent = static_cast<double>(h_cur) / static_cast<double>(k_cur);
+    (void)convergent;
+}
+
 extern "C" int radiant_delta();
 extern "C" void mellow_boulder();
 extern "C" void frost_boulder();
@@ -56,6 +80,8 @@ int main() {
     cube_value();
     simulate_clock_page_replacement();
     search_rotated_sorted_array();
+    split_balanced_strings_count();
+    evaluate_continued_fraction_convergents();
     mellow_boulder();
     frost_boulder();
     cedar_delta();
